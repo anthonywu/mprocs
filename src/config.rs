@@ -42,6 +42,10 @@ pub struct Config {
   pub proc_list_title: String,
   pub on_all_finished: Option<AppEvent>,
   pub proc_log: Option<LogConfig>,
+  pub status_up: String,
+  pub status_done: String,
+  pub status_failed: String,
+  pub status_stopped: String,
 }
 
 impl Config {
@@ -104,6 +108,31 @@ impl Config {
       }
     };
 
+    let status_up =
+      if let Some(val) = config.get(&Value::from("status_up")) {
+        val.as_str()?.to_string()
+      } else {
+        settings.status_up.clone()
+      };
+    let status_done =
+      if let Some(val) = config.get(&Value::from("status_done")) {
+        val.as_str()?.to_string()
+      } else {
+        settings.status_done.clone()
+      };
+    let status_failed =
+      if let Some(val) = config.get(&Value::from("status_failed")) {
+        val.as_str()?.to_string()
+      } else {
+        settings.status_failed.clone()
+      };
+    let status_stopped =
+      if let Some(val) = config.get(&Value::from("status_stopped")) {
+        val.as_str()?.to_string()
+      } else {
+        settings.status_stopped.clone()
+      };
+
     let config = Config {
       procs,
       server,
@@ -114,6 +143,10 @@ impl Config {
       proc_list_title,
       on_all_finished,
       proc_log,
+      status_up,
+      status_done,
+      status_failed,
+      status_stopped,
     };
 
     Ok(config)
@@ -130,6 +163,10 @@ impl Config {
       proc_list_title: settings.proc_list_title.clone(),
       on_all_finished: settings.on_all_finished.clone(),
       proc_log: settings.proc_log.clone(),
+      status_up: settings.status_up.clone(),
+      status_done: settings.status_done.clone(),
+      status_failed: settings.status_failed.clone(),
+      status_stopped: settings.status_stopped.clone(),
     })
   }
 }

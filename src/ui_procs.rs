@@ -93,19 +93,23 @@ pub fn render_procs(
 
     let (status_text, status_attrs) = if proc.is_up() {
       (
-        Cow::from(" UP "),
+        Cow::from(format!(" {} ", config.status_up)),
         attrs.clone().set_bold(true).fg(Color::BRIGHT_GREEN),
       )
     } else {
       match proc.exit_code() {
-        Some(0) => {
-          (Cow::from(" DOWN (0)"), attrs.clone().fg(Color::BRIGHT_BLUE))
-        }
+        Some(0) => (
+          Cow::from(format!(" {} ", config.status_done)),
+          attrs.clone().fg(Color::BRIGHT_BLUE),
+        ),
         Some(exit_code) => (
-          Cow::from(format!(" DOWN ({})", exit_code)),
+          Cow::from(format!(" {} ({}) ", config.status_failed, exit_code)),
           attrs.clone().fg(Color::BRIGHT_RED),
         ),
-        None => (Cow::from(" DOWN "), attrs.clone().fg(Color::BRIGHT_RED)),
+        None => (
+          Cow::from(format!(" {} ", config.status_stopped)),
+          attrs.clone().fg(Color::BRIGHT_RED),
+        ),
       }
     };
     let status_width = status_text.width() as u16;

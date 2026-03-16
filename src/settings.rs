@@ -24,6 +24,10 @@ pub struct Settings {
   pub proc_list_title: String,
   pub on_all_finished: Option<AppEvent>,
   pub proc_log: Option<LogConfig>,
+  pub status_up: String,
+  pub status_done: String,
+  pub status_failed: String,
+  pub status_stopped: String,
 }
 
 impl Default for Settings {
@@ -39,6 +43,10 @@ impl Default for Settings {
       proc_list_title: "Processes".to_string(),
       on_all_finished: None,
       proc_log: None,
+      status_up: "UP".to_string(),
+      status_done: "DONE".to_string(),
+      status_failed: "FAILED".to_string(),
+      status_stopped: "STOPPED".to_string(),
     };
     settings.add_defaults();
     settings
@@ -162,6 +170,19 @@ impl Settings {
         crate::proc_log_config::parse_log_config(proc_log, |path| {
           Ok(PathBuf::from(path))
         })?;
+    }
+
+    if let Some(val) = obj.get(&Value::from("status_up")) {
+      self.status_up = val.as_str()?.to_string();
+    }
+    if let Some(val) = obj.get(&Value::from("status_done")) {
+      self.status_done = val.as_str()?.to_string();
+    }
+    if let Some(val) = obj.get(&Value::from("status_failed")) {
+      self.status_failed = val.as_str()?.to_string();
+    }
+    if let Some(val) = obj.get(&Value::from("status_stopped")) {
+      self.status_stopped = val.as_str()?.to_string();
     }
 
     Ok(())
